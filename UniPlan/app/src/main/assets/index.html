@@ -1,28 +1,424 @@
 <!doctype html>
-<html lang="fa" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f7f7fc"><title>UniPlan</title>
+<html lang="fa" dir="rtl" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#12121a">
+<title>UniPlan</title>
 <style>
-:root{--p:#6757d5;--pale:#efedff;--ink:#25243a;--muted:#85849a;--line:#ecebf3;--bg:#f7f7fc}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px Tahoma,Arial}header{background:white;padding:22px 18px;border-radius:0 0 22px 22px}.brand{font-size:22px;color:var(--p);font-weight:bold}.muted,small{color:var(--muted)}.wrap{padding:16px 14px 95px;max-width:760px;margin:auto}.page{display:none}.page.active{display:block}.head{display:flex;justify-content:space-between;align-items:center;margin:12px 2px}.head h2{font-size:17px}.card{background:white;border:1px solid var(--line);border-radius:16px;padding:14px;margin:10px 0}.btn{background:var(--p);color:white;border:0;border-radius:11px;padding:10px 13px}.light{background:var(--pale);color:var(--p)}.tabs{position:fixed;bottom:0;left:0;right:0;background:white;border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:10px 2px calc(10px + env(safe-area-inset-bottom))}.tabs button{border:0;background:none;color:var(--muted);font:11px Tahoma}.tabs button.active{color:var(--p);font-weight:bold}.tabs span{display:block;font-size:18px;margin-bottom:4px}.week{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}.day{padding:10px 1px;border:1px solid var(--line);background:white;border-radius:9px;font-size:10px;color:var(--muted)}.day.active{background:var(--p);color:white}.field{margin:11px 0}.field label{display:block;font-size:12px;margin-bottom:6px}.field input,.field select{width:100%;padding:11px;border:1px solid var(--line);border-radius:10px;background:white}.grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}.row{display:flex;align-items:center;gap:10px}.row>div:first-child{flex:1}.row b{font-size:13px}.row small{display:block;font-size:11px;line-height:1.8;margin-top:5px}.actions{display:flex;gap:4px}.actions button{border:0;border-radius:8px;background:var(--pale);color:var(--p);padding:7px}.empty{text-align:center;padding:22px;color:var(--muted);line-height:2}.statgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.stat{text-align:center;background:white;border:1px solid var(--line);border-radius:14px;padding:12px 4px}.stat b{display:block;color:var(--p);font-size:22px}.stat small{font-size:10px}
+*{box-sizing:border-box}
+:root{
+  --p:#8f7dff;--pale:#2b2743;--ink:#eceaf7;--muted:#9c9ab4;--line:#2c2a3b;
+  --bg:#12121a;--card:#1a1926;--soft:#211f2e;
+  --ok:#4fd39a;--late:#ff7081;--soon:#ffc76b;--calm:#8f7dff;
+  color-scheme:dark
+}
+html[data-theme=light]{
+  --p:#6757d5;--pale:#efedff;--ink:#25243a;--muted:#85849a;--line:#ecebf3;
+  --bg:#f7f7fc;--card:#ffffff;--soft:#f2f1f9;
+  --ok:#1f9d63;--late:#d64550;--soon:#c98a00;--calm:#6757d5;
+  color-scheme:light
+}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.9 Tahoma,Arial,sans-serif;transition:background .2s,color .2s}
+header{background:var(--card);padding:18px;border-radius:0 0 22px 22px;border-bottom:1px solid var(--line)}
+.hrow{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.brand{font-size:21px;color:var(--p);font-weight:bold}
+.muted,small{color:var(--muted)}
+.iconbtn{border:1px solid var(--line);background:var(--soft);color:var(--p);border-radius:12px;width:40px;height:36px;font-size:16px;cursor:pointer}
+.wrap{padding:14px 14px 100px;max-width:760px;margin:auto}
+.page{display:none}.page.active{display:block}
+.head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:20px 2px 4px}
+.head h2{font-size:16px;margin:0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin:10px 0}
+.btn{background:var(--p);color:#fff;border:0;border-radius:11px;padding:10px 13px;font:13px Tahoma;cursor:pointer}
+.btn.light{background:var(--pale);color:var(--p)}
+.btn.ghost{background:transparent;border:1px solid var(--line);color:var(--muted)}
+.btn.danger{background:transparent;border:1px solid var(--late);color:var(--late)}
+.tabs{position:fixed;bottom:0;left:0;right:0;background:var(--card);border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:9px 2px calc(9px + env(safe-area-inset-bottom));z-index:5}
+.tabs button{border:0;background:none;color:var(--muted);font:11px Tahoma;cursor:pointer}
+.tabs button.active{color:var(--p);font-weight:bold}
+.tabs span{display:block;font-size:18px;margin-bottom:4px}
+.week{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.day{padding:10px 1px;border:1px solid var(--line);background:var(--card);border-radius:9px;font-size:10px;color:var(--muted);cursor:pointer}
+.day.active{background:var(--p);color:#fff;border-color:var(--p)}
+.field{margin:11px 0}
+.field label{display:block;font-size:12px;margin-bottom:6px;color:var(--muted)}
+.field input,.field select,.field textarea{width:100%;padding:11px;border:1px solid var(--line);border-radius:10px;background:var(--soft);color:var(--ink);font:13px Tahoma}
+.field textarea{min-height:64px;resize:vertical}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.item{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin:8px 0}
+.item>div.body{flex:1;min-width:0}
+.item b{font-size:13px;display:block}
+.item small{display:block;font-size:11px;line-height:1.8;margin-top:4px;color:var(--muted);word-break:break-word}
+.item.done{opacity:.62}
+.item.done b{text-decoration:line-through}
+.item input[type=checkbox]{width:20px;height:20px;accent-color:var(--p);flex:none}
+.actions{display:flex;gap:4px;flex:none}
+.actions button{border:0;border-radius:8px;background:var(--soft);color:var(--p);padding:7px 9px;font:12px Tahoma;cursor:pointer}
+.actions button.del{color:var(--late)}
+.empty{text-align:center;padding:20px;color:var(--muted);line-height:2;background:var(--card);border:1px dashed var(--line);border-radius:14px;margin:8px 0}
+.statgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:6px}
+.stat{text-align:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 4px}
+.stat b{display:block;color:var(--p);font-size:21px}
+.stat small{font-size:10px}
+.chip{display:inline-block;font-size:11px;padding:3px 8px;border-radius:20px;border:1px solid var(--line);background:var(--soft);color:var(--muted);margin-top:6px}
+.chip.late{color:var(--late);border-color:var(--late)}
+.chip.today{color:var(--p);border-color:var(--p)}
+.chip.soon{color:var(--soon);border-color:var(--soon)}
+.chip.ok{color:var(--ok);border-color:var(--ok)}
+.chip.type{margin:0 0 0 4px}
+.exam{border-color:var(--p)}
+.exam .d{font-size:19px;color:var(--p);font-weight:bold}
+.exam .sub{font-size:12px;color:var(--muted)}
+.kv{display:flex;justify-content:space-between;gap:10px;padding:9px 2px;border-bottom:1px solid var(--line);font-size:13px}
+.kv:last-child{border:0}
+.kv span{color:var(--muted)}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:6px 2px}
+.chips button{border:1px solid var(--line);background:var(--card);color:var(--muted);border-radius:20px;padding:6px 12px;font:12px Tahoma;white-space:nowrap;cursor:pointer}
+.chips button.active{background:var(--p);border-color:var(--p);color:#fff}
+.ov{position:fixed;inset:0;background:#0009;display:flex;align-items:flex-end;justify-content:center;z-index:30;padding:0}
+.sheet{background:var(--card);width:100%;max-width:560px;max-height:88vh;overflow:auto;border-radius:20px 20px 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bottom));border-top:1px solid var(--line)}
+.shead{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.srow{display:flex;gap:8px;margin-top:12px}
+.srow .btn{flex:1}
+#toast{position:fixed;bottom:calc(80px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%) translateY(16px);background:var(--p);color:#fff;padding:10px 16px;border-radius:12px;opacity:0;pointer-events:none;transition:.25s;z-index:40;max-width:88%;text-align:center;font-size:13px}
+#toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+a{color:var(--p)}
 </style>
-<header><div class="brand">UniPlan ✦</div><p class="muted">برنامه‌ریز شخصی دانشگاه؛ اطلاعاتت را خودت وارد و مدیریت کن.</p></header>
+</head>
+<body>
+<header>
+  <div class="hrow">
+    <div>
+      <div class="brand">UniPlan ✦</div>
+      <div class="muted" id="hello">برنامه‌ریز شخصی دانشگاه</div>
+    </div>
+    <button class="iconbtn" id="themeBtn" title="تغییر تم">☾</button>
+  </div>
+</header>
+
 <div class="wrap">
-<section id="home" class="page active"><div class="head"><h2>صفحه اصلی</h2><small id="date"></small></div><div class="statgrid"><div class="stat"><b id="cc">۰</b><small>کلاس‌ها</small></div><div class="stat"><b id="tc">۰</b><small>کارهای ناتمام</small></div><div class="stat"><b id="gc">۰</b><small>نمره‌ها</small></div></div><div class="head"><h2>برنامه امروز</h2><button class="btn light" onclick="go('schedule')">برنامه هفتگی</button></div><div id="today"></div><div class="head"><h2>کارهای پیش رو</h2><button class="btn light" onclick="go('tasks')">همه کارها</button></div><div class="card" id="homeTasks"></div></section>
-<section id="schedule" class="page"><div class="head"><h2>برنامه هفتگی من</h2><button class="btn" onclick="editClass()">+ افزودن کلاس</button></div><div class="week" id="days"></div><div id="classes"></div></section>
-<section id="tasks" class="page"><div class="head"><h2>کارها و تکالیف</h2><button class="btn" onclick="newTask()">+ افزودن کار</button></div><div id="taskList"></div></section>
-<section id="profile" class="page"><div class="head"><h2>اطلاعات دانشجو</h2><button class="btn" onclick="saveProfile()">ذخیره</button></div><div class="card"><div class="field"><label>نام و نام خانوادگی</label><input id="name" placeholder="نام شما"></div><div class="grid"><div class="field"><label>رشته</label><input id="major" placeholder="رشته تحصیلی"></div><div class="field"><label>دانشگاه</label><input id="uni" placeholder="نام دانشگاه"></div><div class="field"><label>مقطع</label><select id="degree"><option>کارشناسی</option><option>کارشناسی ارشد</option><option>دکتری</option><option>کاردانی</option></select></div><div class="field"><label>ترم فعلی</label><input id="semester" placeholder="مثلاً ۳"></div><div class="field"><label>سال ورود</label><input id="year" placeholder="۱۴۰۴"></div></div></div></section>
-<section id="progress" class="page"><div class="head"><h2>روند تحصیلی و نمره‌ها</h2><button class="btn" onclick="newGrade()">+ ثبت نمره</button></div><div class="card"><small>میانگین نمره از ۲۰</small><h1 id="avg">—</h1><div id="gradeCount" class="muted"></div></div><div id="grades"></div></section>
-<section id="files" class="page"><div class="head"><h2>فایل‌ها و منابع درسی</h2></div><div class="card muted">هنگام ثبت یا ویرایش هر کلاس، پیوند جزوه یا منبع آنلاین آن را وارد کن تا اینجا نمایش داده شود. فایل‌های انتخابی محلی با بستن برنامه ماندگار نمی‌شوند؛ برای دسترسی دائمی از پیوند فضای ابری استفاده کن.</div><div id="fileLinks"></div></section>
-</div><nav class="tabs"><button class="active" onclick="go('home',this)"><span>⌂</span>خانه</button><button onclick="go('schedule',this)"><span>▦</span>برنامه هفتگی</button><button onclick="go('tasks',this)"><span>✓</span>کارها</button><button onclick="go('profile',this)"><span>♙</span>اطلاعات من</button><button onclick="go('progress',this)"><span>▤</span>تحصیلی</button></nav>
+
+<section id="home" class="page active">
+  <div class="head"><h2>صفحه اصلی</h2><small id="todayLabel"></small></div>
+  <div class="statgrid">
+    <div class="stat"><b id="stClasses">۰</b><small>کلاس امروز</small></div>
+    <div class="stat"><b id="stToday">۰</b><small>کار امروز</small></div>
+    <div class="stat"><b id="stExams">۰</b><small>امتحان پیش رو</small></div>
+  </div>
+
+  <div class="head"><h2>نزدیک‌ترین امتحان</h2><button class="btn light" onclick="go('tasks');setFilter('exams')">همهٔ امتحان‌ها</button></div>
+  <div id="nextExam"></div>
+
+  <div class="head"><h2>کارهای امروز</h2><button class="btn light" onclick="quickTask()">+ کار امروز</button></div>
+  <div id="todayTasks"></div>
+
+  <div class="head"><h2>تکالیف آینده</h2><button class="btn light" onclick="go('tasks');setFilter('assignments')">همهٔ تکالیف</button></div>
+  <div id="overdue"></div>
+  <div id="upcoming"></div>
+
+  <div class="head"><h2>کلاس‌های امروز</h2><button class="btn light" onclick="go('schedule')">برنامه هفتگی</button></div>
+  <div id="todayClasses"></div>
+</section>
+
+<section id="schedule" class="page">
+  <div class="head"><h2>برنامه هفتگی من</h2><button class="btn" onclick="editClass()">+ افزودن کلاس</button></div>
+  <div class="week" id="days"></div>
+  <div id="classes"></div>
+</section>
+
+<section id="tasks" class="page">
+  <div class="head"><h2>کارها و تکالیف</h2><button class="btn" onclick="editTask()">+ افزودن کار</button></div>
+  <div class="chips" id="filters"></div>
+  <div id="taskList"></div>
+</section>
+
+<section id="files" class="page">
+  <div class="head"><h2>فایل‌ها و منابع درسی</h2></div>
+  <div class="card muted">هنگام ثبت یا ویرایش هر کلاس، پیوند جزوه یا منبع آنلاین آن را وارد کن تا اینجا نمایش داده شود. برای دسترسی دائمی از پیوند فضای ابری استفاده کن.</div>
+  <div id="fileLinks"></div>
+</section>
+
+<section id="profile" class="page">
+  <div class="head"><h2>اطلاعات دانشجو</h2><button class="btn" id="editProfileBtn" onclick="editProfile()">ویرایش</button></div>
+  <div class="card" id="profileView"></div>
+  <div class="card muted">اطلاعات به‌صورت ماندگار روی همین گوشی ذخیره می‌شود و با بستن برنامه از بین نمی‌رود.</div>
+</section>
+
+</div>
+
+<nav class="tabs">
+  <button class="active" onclick="go('home',this)"><span>⌂</span>خانه</button>
+  <button onclick="go('schedule',this)"><span>▦</span>برنامه</button>
+  <button onclick="go('tasks',this)"><span>✓</span>کارها</button>
+  <button onclick="go('files',this)"><span>▤</span>منابع</button>
+  <button onclick="go('profile',this)"><span>♙</span>اطلاعات من</button>
+</nav>
+
+<div id="toast"></div>
+
 <script>
-const K='uniplan_v3',D=['شنبه','یکشنبه','دوشنبه','سه‌شنبه','چهارشنبه','پنجشنبه','جمعه'];let S={classes:[],tasks:[],grades:[],profile:{}};try{S={...S,...JSON.parse(localStorage.getItem(K)||'{}')}}catch(e){}let day=(new Date().getDay()+1)%7;
-function persist(){localStorage.setItem(K,JSON.stringify(S));render()}function esc(x){return String(x||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function go(id,b){document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x.id===id));document.querySelectorAll('.tabs button').forEach(x=>x.classList.remove('active'));if(b)b.classList.add('active');else document.querySelectorAll('.tabs button')[['home','schedule','tasks','profile','progress'].indexOf(id)]?.classList.add('active');if(id==='profile')loadProfile();scrollTo(0,0)}
-function editClass(c=null){let f=document.createElement('div');f.className='card';f.style='position:fixed;z-index:9;inset:3% 4%;overflow:auto;box-shadow:0 8px 40px #0005';f.innerHTML='<div class="head"><b>'+(c?'ویرایش کلاس':'افزودن کلاس')+'</b><button class="btn light" id="x">بستن</button></div><div class="field"><label>نام درس *</label><input id="n" value="'+esc(c?.name)+'" placeholder="مثلاً ریاضی عمومی"></div><div class="field"><label>استاد</label><input id="t" value="'+esc(c?.teacher)+'" placeholder="نام استاد"></div><div class="grid"><div class="field"><label>روز</label><select id="d">'+D.map((x,i)=>'<option value="'+i+'" '+(+(c?.day??0)===i?'selected':'')+'>'+x+'</option>').join('')+'</select></div><div class="field"><label>شماره کلاس</label><input id="r" value="'+esc(c?.room)+'"></div><div class="field"><label>شروع</label><input id="s" type="time" value="'+(c?.start||'08:00')+'"></div><div class="field"><label>پایان</label><input id="e" type="time" value="'+(c?.end||'09:30')+'"></div></div><div class="field"><label>ساختمان / مکان</label><input id="p" value="'+esc(c?.place)+'"></div><div class="field"><label>پیوند جزوه یا فایل آنلاین (اختیاری)</label><input id="l" value="'+esc(c?.link)+'" placeholder="https://..."></div><button class="btn" id="save">ذخیره کلاس</button>';document.body.append(f);f.querySelector('#x').onclick=()=>f.remove();f.querySelector('#save').onclick=()=>{let n=f.querySelector('#n').value.trim();if(!n)return alert('نام درس را وارد کن');let z={id:c?.id||Date.now(),name:n,teacher:f.querySelector('#t').value,day:+f.querySelector('#d').value,room:f.querySelector('#r').value,start:f.querySelector('#s').value,end:f.querySelector('#e').value,place:f.querySelector('#p').value,link:f.querySelector('#l').value};S.classes=c?S.classes.map(a=>a.id===c.id?z:a):[...S.classes,z];f.remove();persist();go('schedule')}}
-function removeClass(id){if(confirm('کلاس حذف شود؟')){S.classes=S.classes.filter(x=>x.id!==id);persist()}}
-function classHTML(c){return '<div class="card row"><div><b>'+esc(c.name)+'</b><small>'+esc(c.start)+' تا '+esc(c.end)+' · '+esc(c.teacher||'استاد ثبت نشده')+'<br>'+esc(c.room)+' · '+esc(c.place)+(c.link?'<br><a href="'+esc(c.link)+'" target="_blank">منبع درس</a>':'')+'</small></div><div class="actions"><button onclick="editClass(S.classes.find(x=>x.id==='+c.id+'))">ویرایش</button><button onclick="removeClass('+c.id+')">×</button></div></div>'}
-function newTask(){let title=prompt('عنوان تکلیف یا کار:');if(!title?.trim())return;let due=prompt('موعد تحویل (اختیاری):')||'';S.tasks.push({id:Date.now(),title:title.trim(),due,done:false});persist()}
-function taskToggle(id){let t=S.tasks.find(x=>x.id===id);t.done=!t.done;persist()}function taskDel(id){S.tasks=S.tasks.filter(x=>x.id!==id);persist()}
-function newGrade(){let course=prompt('نام درس:');if(!course?.trim())return;let n=prompt('نمره از ۲۰:');if(n===null||!Number.isFinite(+n)||+n<0||+n>20)return alert('نمره باید بین صفر تا ۲۰ باشد');S.grades.push({id:Date.now(),course,score:+n});persist()}
-function saveProfile(){S.profile={name:name.value,major:major.value,uni:uni.value,degree:degree.value,semester:semester.value,year:year.value};persist();alert('اطلاعات ذخیره شد')}function loadProfile(){for(let k of ['name','major','uni','degree','semester','year'])document.getElementById(k).value=S.profile[k]||''}
-function render(){date.textContent=new Date().toLocaleDateString('fa-IR',{weekday:'long',month:'long',day:'numeric'});cc.textContent=S.classes.length;tc.textContent=S.tasks.filter(x=>!x.done).length;gc.textContent=S.grades.length;today.innerHTML=S.classes.filter(x=>x.day===day).sort((a,b)=>a.start.localeCompare(b.start)).map(classHTML).join('')||'<div class="card empty">کلاسی برای امروز ثبت نشده است.</div>';days.innerHTML=D.map((x,i)=>'<button class="day '+(i===day?'active':'')+'" onclick="day='+i+';render()">'+x+'</button>').join('');let a=S.classes.filter(x=>x.day===day).sort((x,y)=>x.start.localeCompare(y.start));classes.innerHTML=a.map(classHTML).join('')||'<div class="card empty">برای این روز کلاسی ثبت نشده است.</div>';taskList.innerHTML=S.tasks.map(t=>'<div class="card row"><input type="checkbox" '+(t.done?'checked':'')+' onchange="taskToggle('+t.id+')"><div><b style="'+(t.done?'text-decoration:line-through':'')+'">'+esc(t.title)+'</b><small>'+esc(t.due||'بدون موعد')+'</small></div><button class="btn light" onclick="taskDel('+t.id+')">حذف</button></div>').join('')||'<div class="card empty">هنوز کاری ثبت نکرده‌ای.</div>';homeTasks.innerHTML=S.tasks.filter(x=>!x.done).slice(0,3).map(x=>'<p>'+esc(x.title)+'</p>').join('')||'<div class="empty">کار ناتمامی نداری 🌱</div>';let av=S.grades.length?S.grades.reduce((a,x)=>a+x.score,0)/S.grades.length:0;avg.textContent=S.grades.length?av.toFixed(2)+' از ۲۰':'—';gradeCount.textContent=S.grades.length+' نمره ثبت شده';grades.innerHTML=S.grades.map(g=>'<div class="card row"><div><b>'+esc(g.course)+'</b></div><b>'+g.score+'/20</b><button class="btn light" onclick="S.grades=S.grades.filter(x=>x.id!=='+g.id+');persist()">حذف</button></div>').join('')||'<div class="empty">نمره‌ای ثبت نشده است.</div>';fileLinks.innerHTML=S.classes.filter(x=>x.link).map(x=>'<div class="card"><b>'+esc(x.name)+'</b><p><a href="'+esc(x.link)+'" target="_blank">'+esc(x.link)+'</a></p></div>').join('')||'<div class="empty">هنوز پیوند درسی ثبت نشده است.</div>'}
+const K='uniplan_v4', K_OLD='uniplan_v3';
+const D=['شنبه','یکشنبه','دوشنبه','سه‌شنبه','چهارشنبه','پنجشنبه','جمعه'];
+const PAGES=['home','schedule','tasks','files','profile'];
+const TYPES={exam:'امتحان',assignment:'تکلیف',task:'کار'};
+const PKEYS=[['name','نام و نام خانوادگی'],['major','رشته تحصیلی'],['uni','دانشگاه'],['degree','مقطع'],['semester','ترم فعلی'],['year','سال ورود']];
+let S=blank(), day=(new Date().getDay()+1)%7, filter='all';
+
+/* ---------- داده ---------- */
+function blank(){return {classes:[],tasks:[],profile:{},theme:'dark'}}
+function uid(){return Date.now()+Math.floor(Math.random()*997)}
+function norm(x){
+  x=x||{};
+  return {
+    classes:Array.isArray(x.classes)?x.classes:[],
+    tasks:Array.isArray(x.tasks)?x.tasks:[],
+    profile:x.profile&&typeof x.profile==='object'?x.profile:{},
+    theme:x.theme==='light'?'light':'dark'
+  };
+}
+function faDigits(s){return String(s==null?'':s).replace(/[۰-۹]/g,c=>String('۰۱۲۳۴۵۶۷۸۹'.indexOf(c))).replace(/[٠-٩]/g,c=>String('٠١٢٣٤٥٦٧٨٩'.indexOf(c)))}
+function parseDate(v){
+  if(!v)return '';
+  let s=faDigits(v).trim();
+  let m=s.match(/^(\d{4})[-/.](\d{1,2})[-/.](\d{1,2})$/);
+  if(m)return m[1]+'-'+String(+m[2]).padStart(2,'0')+'-'+String(+m[3]).padStart(2,'0');
+  let d=new Date(s);
+  return isNaN(d.getTime())?'':iso(d);
+}
+function migrate(o){
+  o=o||{};
+  let out=norm(o);
+  out.tasks=out.tasks.map(function(t){
+    t=t||{};
+    let title=String(t.title||'');
+    let due=parseDate(t.due);
+    let isExam=/امتحان|میان\s*ترم|پایان\s*ترم|کوئیز|exam|quiz/i.test(title);
+    return {id:t.id||uid(),title:title,type:t.type&&TYPES[t.type]?t.type:(isExam?'exam':(due?'assignment':'task')),
+            course:String(t.course||''),due:due,note:String(t.note||''),done:!!t.done};
+  });
+  return out;
+}
+function load(){
+  try{
+    let raw=localStorage.getItem(K);
+    if(raw)return norm(JSON.parse(raw));
+    let old=localStorage.getItem(K_OLD);
+    if(old)return migrate(JSON.parse(old));
+  }catch(e){}
+  return blank();
+}
+function persist(){save();render()}
+
+/* ---------- ابزار ---------- */
+function esc(x){return String(x==null?'':x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function fa(n){return String(n).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[+d])}
+function iso(d){let z=n=>String(n).padStart(2,'0');return d.getFullYear()+'-'+z(d.getMonth()+1)+'-'+z(d.getDate())}
+function todayISO(){return iso(new Date())}
+function at(isoStr){let p=String(isoStr).split('-');return new Date(+p[0],+p[1]-1,+p[2])}
+function daysUntil(isoStr){if(!isoStr)return null;return Math.round((at(isoStr)-at(todayISO()))/86400000)}
+function jal(isoStr,opt){if(!isoStr)return '';try{return at(isoStr).toLocaleDateString('fa-IR',opt)}catch(e){return ''}}
+function longFa(is){if(!is)return '';try{let d=at(is);return d.toLocaleDateString('fa-IR',{weekday:'long'})+'، '+d.toLocaleDateString('fa-IR',{day:'numeric',month:'long'})+' '+d.toLocaleDateString('fa-IR',{year:'numeric'})}catch(e){return ''}}
+function shortFa(is){return jal(is,{day:'numeric',month:'long'})}
+function rel(n){
+  if(n===null)return 'بدون موعد';
+  if(n===0)return 'امروز';
+  if(n===1)return 'فردا';
+  if(n===2)return 'پس‌فردا';
+  if(n<0)return fa(-n)+' روز از موعد گذشته';
+  return fa(n)+' روز دیگر';
+}
+function chipFor(n){if(n===null)return '';if(n<0)return 'late';if(n===0)return 'today';if(n<=3)return 'soon';return ''}
+function byDue(a,b){return String(a.due).localeCompare(String(b.due))||String(a.title).localeCompare(String(b.title))}
+function $(id){return document.getElementById(id)}
+function toast(msg){let t=$('toast');t.textContent=msg;t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('on'),2200)}
+
+/* ---------- تم ---------- */
+function applyTheme(){
+  document.documentElement.setAttribute('data-theme',S.theme);
+  let m=document.querySelector('meta[name=theme-color]');if(m)m.setAttribute('content',S.theme==='light'?'#f7f7fc':'#12121a');
+  let b=$('themeBtn');if(b)b.textContent=S.theme==='light'?'☀':'☾';
+  try{if(window.AndroidTheme&&window.AndroidTheme.setDark)window.AndroidTheme.setDark(S.theme!=='light')}catch(e){}
+}
+function toggleTheme(){S.theme=S.theme==='light'?'dark':'light';applyTheme();persist()}
+
+/* ---------- ناوبری ---------- */
+function go(id,b){
+  document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x.id===id));
+  document.querySelectorAll('.tabs button').forEach(x=>x.classList.remove('active'));
+  if(b)b.classList.add('active');
+  else{let i=PAGES.indexOf(id);if(i>-1)document.querySelectorAll('.tabs button')[i].classList.add('active')}
+  try{scrollTo(0,0)}catch(e){}
+}
+function setFilter(f){filter=f;render();go('tasks')}
+
+/* ---------- دیالوگ ---------- */
+function sheet(title,body,onSave,saveLabel){
+  let ov=document.createElement('div');ov.className='ov';
+  ov.innerHTML='<div class="sheet"><div class="shead"><b>'+esc(title)+'</b><button class="btn ghost" data-x>بستن</button></div>'+body+
+    (onSave?'<div class="srow"><button class="btn" data-save>'+(saveLabel||'ذخیره')+'</button><button class="btn ghost" data-x>انصراف</button></div>':'')+'</div>';
+  document.body.append(ov);
+  ov.querySelectorAll('[data-x]').forEach(x=>x.onclick=()=>ov.remove());
+  ov.addEventListener('click',e=>{if(e.target===ov)ov.remove()});
+  if(onSave)ov.querySelector('[data-save]').onclick=()=>{if(onSave(ov)!==false)ov.remove()};
+  return ov;
+}
+function askConfirm(msg,yes,cb){
+  sheet('تأیید','<p>'+esc(msg)+'</p><div class="srow"><button class="btn danger" data-y>'+esc(yes)+'</button></div>',null,null);
+  let ov=document.querySelectorAll('.ov');ov=ov[ov.length-1];
+  ov.querySelector('[data-y]').onclick=()=>{ov.remove();cb()};
+}
+
+/* ---------- کلاس‌ها ---------- */
+function editClass(c){
+  c=c||null;
+  let body='<div class="field"><label>نام درس *</label><input id="n" value="'+esc(c&&c.name)+'" placeholder="مثلاً ریاضی عمومی"></div>'+
+    '<div class="field"><label>استاد</label><input id="t" value="'+esc(c&&c.teacher)+'" placeholder="نام استاد"></div>'+
+    '<div class="grid"><div class="field"><label>روز</label><select id="d">'+D.map((x,i)=>'<option value="'+i+'" '+((c&&+c.day||0)===i?'selected':'')+'>'+x+'</option>').join('')+'</select></div>'+
+    '<div class="field"><label>شماره کلاس</label><input id="r" value="'+esc(c&&c.room)+'"></div>'+
+    '<div class="field"><label>شروع</label><input id="s" type="time" value="'+esc((c&&c.start)||'08:00')+'"></div>'+
+    '<div class="field"><label>پایان</label><input id="e" type="time" value="'+esc((c&&c.end)||'09:30')+'"></div></div>'+
+    '<div class="field"><label>ساختمان / مکان</label><input id="p" value="'+esc(c&&c.place)+'"></div>'+
+    '<div class="field"><label>پیوند جزوه یا فایل آنلاین (اختیاری)</label><input id="l" value="'+esc(c&&c.link)+'" placeholder="https://..."></div>';
+  sheet(c?'ویرایش کلاس':'افزودن کلاس',body,function(ov){
+    let n=ov.querySelector('#n').value.trim();
+    if(!n){toast('نام درس را وارد کن');return false}
+    let z={id:(c&&c.id)||uid(),name:n,teacher:ov.querySelector('#t').value.trim(),day:+ov.querySelector('#d').value,
+      room:ov.querySelector('#r').value.trim(),start:ov.querySelector('#s').value,end:ov.querySelector('#e').value,
+      place:ov.querySelector('#p').value.trim(),link:ov.querySelector('#l').value.trim()};
+    S.classes=c?S.classes.map(a=>a.id===z.id?z:a):S.classes.concat([z]);
+    persist();toast(c?'کلاس ویرایش شد':'کلاس اضافه شد');
+  },'ذخیره کلاس');
+}
+function removeClass(id){askConfirm('این کلاس حذف شود؟','حذف کلاس',function(){S.classes=S.classes.filter(x=>x.id!==id);persist();toast('کلاس حذف شد')})}
+function classHTML(c){
+  return '<div class="item"><div class="body"><b>'+esc(c.name)+'</b><small>'+esc(c.start||'')+' تا '+esc(c.end||'')+' · '+esc(c.teacher||'استاد ثبت نشده')+
+    ((c.room||c.place)?'<br>'+esc([c.room,c.place].filter(Boolean).join(' · ')):'')+
+    (c.link?'<br><a href="'+esc(c.link)+'" target="_blank" rel="noopener">منبع درس</a>':'')+'</small></div>'+
+    '<div class="actions"><button onclick="editClass(S.classes.find(x=>x.id==='+c.id+'))">ویرایش</button><button class="del" onclick="removeClass('+c.id+')">×</button></div></div>';
+}
+
+/* ---------- کارها ---------- */
+function editTask(t){
+  t=t||null;
+  let isNew=!t||!t.id;
+  let cur=t||{};
+  let body='<div class="field"><label>نوع</label><select id="ty">'+Object.keys(TYPES).map(k=>'<option value="'+k+'" '+((cur.type||'task')===k?'selected':'')+'>'+TYPES[k]+'</option>').join('')+'</select></div>'+
+    '<div class="field"><label>عنوان *</label><input id="ti" value="'+esc(cur.title)+'" placeholder="مثلاً حل تمرین‌های فصل ۳"></div>'+
+    '<div class="grid"><div class="field"><label>نام درس</label><input id="co" value="'+esc(cur.course)+'" placeholder="مثلاً ریاضی عمومی ۱"></div>'+
+    '<div class="field"><label>موعد</label><input id="du" type="date" value="'+esc(cur.due)+'"></div></div>'+
+    '<div class="field"><label>یادداشت (اختیاری)</label><textarea id="no">'+esc(cur.note)+'</textarea></div>';
+  sheet(isNew?'افزودن کار':'ویرایش کار',body,function(ov){
+    let ti=ov.querySelector('#ti').value.trim();
+    if(!ti){toast('عنوان کار را وارد کن');return false}
+    let ty=ov.querySelector('#ty').value, co=ov.querySelector('#co').value.trim(), du=ov.querySelector('#du').value;
+    if(ty==='exam'&&!co){toast('برای امتحان، نام درس لازم است');return false}
+    if(ty==='exam'&&!du){toast('برای امتحان، تاریخ لازم است');return false}
+    let z={id:isNew?uid():cur.id,title:ti,type:ty,course:co,due:du,note:ov.querySelector('#no').value.trim(),done:!!cur.done};
+    S.tasks=isNew?S.tasks.concat([z]):S.tasks.map(a=>a.id===z.id?z:a);
+    persist();toast(isNew?'کار ثبت شد':'کار ویرایش شد');
+  },isNew?'افزودن':'ذخیره تغییرات');
+}
+function quickTask(){editTask({type:'task',due:todayISO()})}
+function taskToggle(id){let t=S.tasks.find(x=>x.id===id);if(!t)return;t.done=!t.done;persist();toast(t.done?'انجام شد ✓':'دوباره به لیست برگشت')}
+function taskDel(id){askConfirm('این مورد حذف شود؟','حذف',function(){S.tasks=S.tasks.filter(x=>x.id!==id);persist();toast('حذف شد')})}
+function taskHTML(t){
+  let n=daysUntil(t.due);
+  let meta=[t.course,TYPES[t.type]!=='کار'?TYPES[t.type]:'',t.note].filter(Boolean).join(' · ');
+  return '<div class="item'+(t.done?' done':'')+'"><input type="checkbox" '+(t.done?'checked':'')+' onchange="taskToggle('+t.id+')" aria-label="انجام شد">'+
+    '<div class="body"><b>'+esc(t.title)+'</b><small>'+esc(meta)+(meta?'<br>':'')+esc(t.due?longFa(t.due):'بدون موعد')+'</small>'+
+    '<span class="chip '+(t.done?'ok':chipFor(n))+'">'+(t.done?'انجام شد':rel(n))+'</span></div>'+
+    '<div class="actions"><button onclick="editTask(S.tasks.find(x=>x.id==='+t.id+'))">ویرایش</button><button class="del" onclick="taskDel('+t.id+')">×</button></div></div>';
+}
+function quickTaskHTML(t){
+  let n=daysUntil(t.due);
+  return '<div class="item'+(t.done?' done':'')+'"><input type="checkbox" '+(t.done?'checked':'')+' onchange="taskToggle('+t.id+')">'+
+    '<div class="body"><b>'+esc(t.title)+'</b><small>'+esc([t.course,TYPES[t.type]].filter(Boolean).join(' · '))+'</small>'+
+    '<span class="chip '+(t.done?'ok':chipFor(n))+'">'+(t.done?'انجام شد':rel(n))+'</span></div></div>';
+}
+
+/* ---------- اطلاعات دانشجو ---------- */
+function editProfile(){
+  let p=S.profile||{};
+  let body='<div class="field"><label>نام و نام خانوادگی</label><input id="p_name" value="'+esc(p.name)+'" placeholder="نام شما"></div>'+
+    '<div class="grid"><div class="field"><label>رشته</label><input id="p_major" value="'+esc(p.major)+'" placeholder="رشته تحصیلی"></div>'+
+    '<div class="field"><label>دانشگاه</label><input id="p_uni" value="'+esc(p.uni)+'" placeholder="نام دانشگاه"></div>'+
+    '<div class="field"><label>مقطع</label><select id="p_degree">'+['کارشناسی','کارشناسی ارشد','دکتری','کاردانی'].map(x=>'<option '+((p.degree||'کارشناسی')===x?'selected':'')+'>'+x+'</option>').join('')+'</select></div>'+
+    '<div class="field"><label>ترم فعلی</label><input id="p_semester" value="'+esc(p.semester)+'" placeholder="مثلاً ۳"></div>'+
+    '<div class="field"><label>سال ورود</label><input id="p_year" value="'+esc(p.year)+'" placeholder="۱۴۰۴"></div></div>';
+  sheet('ویرایش اطلاعات دانشجو',body,function(ov){
+    S.profile={};
+    ['name','major','uni','degree','semester','year'].forEach(function(k){S.profile[k]=ov.querySelector('#p_'+k).value.trim()});
+    persist();toast('اطلاعات ذخیره شد');
+  },'ذخیره اطلاعات');
+}
+
+/* ---------- رندر ---------- */
+function nextExam(){
+  return S.tasks.filter(t=>t.type==='exam'&&!t.done&&t.due&&daysUntil(t.due)>=0).sort(byDue)[0]||null;
+}
+function render(){
+  let t0=todayISO(), n;
+  $('todayLabel').textContent=jal(t0,{weekday:'long',day:'numeric',month:'long'});
+  let p=S.profile||{};
+  $('hello').textContent=p.name?('سلام '+p.name+(p.major?(' · '+p.major):'')):'برنامه‌ریز شخصی دانشگاه';
+
+  let todayClasses=S.classes.filter(x=>x.day===day).sort((a,b)=>String(a.start).localeCompare(String(b.start)));
+  let todayTasks=S.tasks.filter(x=>x.due===t0).sort((a,b)=>(a.done-b.done)||byDue(a,b));
+  let examsAhead=S.tasks.filter(x=>x.type==='exam'&&!x.done&&x.due&&daysUntil(x.due)>=0);
+  $('stClasses').textContent=fa(todayClasses.length);
+  $('stToday').textContent=fa(todayTasks.length);
+  $('stExams').textContent=fa(examsAhead.length);
+
+  let ex=nextExam();
+  $('nextExam').innerHTML=ex
+    ? '<div class="card exam"><div class="d">'+esc(ex.course||ex.title)+'</div>'+
+      (ex.course?'<div class="sub">'+esc(ex.title)+'</div>':'')+
+      '<div class="sub">'+esc(longFa(ex.due))+'</div>'+
+      '<span class="chip '+chipFor(daysUntil(ex.due))+'">'+esc(rel(daysUntil(ex.due)))+'</span></div>'
+    : '<div class="empty">امتحان پیش‌رویی ثبت نشده است.<br><button class="btn light" onclick="editTask({type:\'exam\',due:todayISO()})">+ ثبت امتحان</button></div>';
+
+  $('todayTasks').innerHTML=todayTasks.length
+    ? todayTasks.map(quickTaskHTML).join('')
+    : '<div class="empty">برای امروز کاری ثبت نکرده‌ای 🌱<br><button class="btn light" onclick="quickTask()">+ افزودن کار امروز</button></div>';
+
+  let late=S.tasks.filter(x=>!x.done&&x.due&&daysUntil(x.due)<0).sort(byDue);
+  $('overdue').innerHTML=late.length?'<div class="head"><h2 style="color:var(--late)">از موعد گذشته</h2></div>'+late.map(taskHTML).join(''):'';
+  let up=S.tasks.filter(x=>x.type!=='exam'&&!x.done&&x.due&&daysUntil(x.due)>0).sort(byDue);
+  $('upcoming').innerHTML=up.length?up.map(taskHTML).join(''):(late.length?'':'<div class="empty">تکلیفی برای روزهای آینده ثبت نشده است.</div>');
+
+  $('todayClasses').innerHTML=todayClasses.length?todayClasses.map(classHTML).join(''):'<div class="empty">کلاسی برای امروز ثبت نشده است.</div>';
+
+  $('days').innerHTML=D.map((x,i)=>'<button class="day '+(i===day?'active':'')+'" onclick="day='+i+';render()">'+x+'</button>').join('');
+  let a=S.classes.filter(x=>x.day===day).sort((x,y)=>String(x.start).localeCompare(String(y.start)));
+  $('classes').innerHTML=a.map(classHTML).join('')||'<div class="empty">برای این روز کلاسی ثبت نشده است.</div>';
+
+  let fl=[['all','همه'],['today','امروز'],['open','ناتمام'],['exams','امتحان‌ها'],['assignments','تکالیف'],['done','انجام‌شده']];
+  $('filters').innerHTML=fl.map(f=>'<button class="'+(filter===f[0]?'active':'')+'" onclick="filter=\''+f[0]+'\';render()">'+f[1]+'</button>').join('');
+  let list=S.tasks.slice();
+  if(filter==='today')list=list.filter(x=>x.due===t0);
+  if(filter==='open')list=list.filter(x=>!x.done);
+  if(filter==='done')list=list.filter(x=>x.done);
+  if(filter==='exams')list=list.filter(x=>x.type==='exam');
+  if(filter==='assignments')list=list.filter(x=>x.type!=='exam');
+  list.sort((x,y)=>(x.done-y.done)||byDue(x,y));
+  $('taskList').innerHTML=list.map(taskHTML).join('')||'<div class="empty">موردی در این بخش نیست.</div>';
+
+  let filled=PKEYS.filter(k=>(S.profile||{})[k[0]]);
+  $('profileView').innerHTML=filled.length
+    ? filled.map(k=>'<div class="kv"><span>'+esc(k[1])+'</span><b>'+esc(S.profile[k[0]])+'</b></div>').join('')
+    : '<div class="empty">هنوز اطلاعاتی وارد نکرده‌ای.<br><button class="btn light" onclick="editProfile()">+ ورود اطلاعات</button></div>';
+
+  $('fileLinks').innerHTML=S.classes.filter(x=>x.link).map(x=>'<div class="card"><b>'+esc(x.name)+'</b><p><a href="'+esc(x.link)+'" target="_blank" rel="noopener">'+esc(x.link)+'</a></p></div>').join('')||'<div class="empty">هنوز پیوند درسی ثبت نشده است.</div>';
+}
+
+/* ---------- شروع ---------- */
+function save(){localStorage.setItem(K,JSON.stringify(S))}
+$('themeBtn').addEventListener('click',toggleTheme);
+S=load();
+save();
+applyTheme();
 render();
-</script></html>
+</script>
+</body>
+</html>
